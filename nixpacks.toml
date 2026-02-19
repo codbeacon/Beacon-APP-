@@ -1,0 +1,5 @@
+[variables]
+# Use public DB URL during build phase (internal hostnames not available during build)
+DATABASE_URL = "postgresql://postgres:KJLwqoMyXAWQLXkDrwfmFAfuWJHJjoti@turntable.proxy.rlwy.net:43832/railway"
+REDIS_URL = "redis://default:zljEkhNYZvZbSRlXEaDtvlWvFkyTwnKr@switchback.proxy.rlwy.net:33816"
+DISABLE_DATABASE_ENVIRONMENT_CHECK = "1"
