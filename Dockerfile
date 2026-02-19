@@ -40,7 +40,9 @@ ENV RAILS_ENV=production \
     NODE_ENV=production \
     SKIP_ACTIVE_RECORD_EAGER_LOAD=true \
     SECRET_KEY_BASE=build-phase-dummy-key-not-used-at-runtime-abcdef1234567890 \
-    SHOPIFY_API_KEY=905b9822f2a20aac6da537517148dea3
+    SHOPIFY_API_KEY=905b9822f2a20aac6da537517148dea3 \
+    DATABASE_URL=postgresql://postgres:KJLwqoMyXAWQLXkDrwfmFAfuWJHJjoti@turntable.proxy.rlwy.net:43832/railway \
+    REDIS_URL=redis://default:zljEkhNYZvZbSRlXEaDtvlWvFkyTwnKr@switchback.proxy.rlwy.net:33816
 
 # Compile webpacker (JS/React bundles)
 RUN bundle exec rails webpacker:compile
@@ -53,7 +55,9 @@ RUN bundle exec rails assets:precompile
 # ============================================================
 ENV SKIP_ACTIVE_RECORD_EAGER_LOAD="" \
     SECRET_KEY_BASE="" \
-    SHOPIFY_API_KEY=""
+    SHOPIFY_API_KEY="" \
+    DATABASE_URL="" \
+    REDIS_URL=""
 
 EXPOSE 3000
 
