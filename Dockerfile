@@ -13,9 +13,8 @@ RUN apt-get update -qq && \
       shared-mime-info \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Node.js 16.x via binary and Yarn
-RUN ARCH=$(dpkg --print-architecture) && \
-    curl -fsSL https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-${ARCH}.tar.xz | tar -xJ -C /usr/local --strip-components=1 && \
+# Install Node.js 16.x via binary (.tar.gz to avoid xz dependency) and Yarn
+RUN curl -fsSL https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-x64.tar.gz | tar -xz -C /usr/local --strip-components=1 && \
     npm install -g yarn
 
 WORKDIR /app
