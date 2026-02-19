@@ -1,0 +1,111 @@
+charge_calculation_job:
+  cron: "0 */4 * * *"
+  class: "PricingJobs::DynamicChargeJob"
+  queue: administration
+
+order_reports_job:
+  cron: "0 */4 * * *"
+  class: "SidekiqJobs::OrdersReport"
+  queue: administration
+
+easysell_usage_job:
+  cron: "0 2 * * *"
+  class: "PricingJobs::EasysellUsageJob"
+  queue: administration
+
+settings_lock_job:
+  cron: "0 1 * * *"
+  class: "SidekiqJobs::SettingsLockJob"
+  queue: administration
+
+provider_failover_job:
+  cron: "*/15 * * * *"
+  class: "AdminJobs::IntegrationFailoverJob"
+  queue: administration
+
+price_updation_job:
+  cron: "0 0 * * *"
+  class: "PricingJobs::CountrywisePriceJob"
+  queue: administration
+
+province_refresh_job:
+  cron: "0 0 * * *"
+  class: "ShopifyJobs::ProvinceRefreshJob"
+  queue: administration
+  
+auto_cancel_job:
+  cron: "*/3 * * * *"
+  class: "ShopifyJobs::AutoCancelJob"
+  queue: administration
+
+retry_verification_job:
+  cron: "*/3 * * * *"
+  class: "ShopifyJobs::RetryVerificationJob"
+  queue: administration
+
+abandoned_cart_schedule_job:
+  cron: "*/5 * * * *"
+  class: "NetworkJobs::AbandonedCartScheduleJob"
+  queue: administration
+
+
+auto_verify_job:
+  cron: "*/1 * * * *"
+  class: "ShopifyJobs::AutoVerifyJob"
+  queue: administration
+
+cod_prepaid_job:
+  cron: "*/55 * * * *"
+  class: "ShopifyJobs::CodPrepaidJob"
+  queue: administration
+
+restart_job:
+  cron: "*/30 * * * *"
+  class: "SidekiqJobs::RestartAppJob"
+  queue: restarts
+
+webhook_refresh:
+  cron: "0 1 * * *"
+  class: "SidekiqJobs::WebhookRemoveJob"
+  queue: administration
+
+sqs_consumer_job:
+  cron: "* * * * *"
+  class: "ShopifyJobs::SqsConsumerJob"
+  queue: sqs
+  
+sqs_order_create_consumer_job:
+  cron: "* * * * * *"
+  class: "ShopifyJobs::SqsOrderCreateConsumerJob"
+  queue: sqs
+
+prepaid_conversion_job:
+  cron: "*/1 * * * *"
+  class: "ShopifyJobs::PrepaidConversionJob"
+  queue: administration
+
+prepaid_fallback_conversion_job:
+  cron: "*/45 * * * *"
+  class: "ShopifyJobs::PrepaidFallbackConversionJob"
+  queue: administration
+
+customer_pull_job:
+  cron: "0 */23 * * *"
+  class: "ShopifyJobs::CustomerPullJob"
+  queue: administration
+
+
+# prepaid_reminder_job:
+#   cron: "*/5 * * * *"
+#   class: "ShopifyJobs::PrepaidReminderJob"
+#   queue: administration
+
+# prepaid_reminder2_job:
+#   cron: "0 */1 * * *"
+#   class: "ShopifyJobs::PrepaidReminder2Job"
+#   queue: administration
+
+# prepaid_reminder3_job:
+#   cron: "0 */1 * * *"
+#   class: "ShopifyJobs::PrepaidReminder3Job"
+#   queue: administration

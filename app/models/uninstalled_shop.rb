@@ -1,0 +1,2 @@
+class UninstalledShop < ApplicationRecord
+end

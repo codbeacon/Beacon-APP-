@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title>CODBeacon</title>
+<!--     <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_packs_with_chunks_tag 'application', 'data-turbolinks-track': 'reload' %> -->
+    <meta name="robots" content="noindex">
+    <meta name="googlebot" content="noindex">
+    <%= javascript_pack_tag 'order_verify_react' %> 
+    <%= javascript_pack_tag 'order_prepaid_react' %> 
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>

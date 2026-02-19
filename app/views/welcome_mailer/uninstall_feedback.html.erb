@@ -1,0 +1,32 @@
+<!DOCTYPE html> <html> <body style="font-family: Arial, sans-serif; background-color: #f2f2f2;"> <div style="background-color: #ffffff; padding: 20px; border-radius: 10px;"> <h1 style="color: #ff6600; text-align: center;">We're Sorry to See You Go!</h1> <p style="font-size: 18px;">Hello <%= @name %>,</p>
+  <p style="font-size: 18px;">
+    We are sad to hear that you are leaving us. We understand that something went wrong from our side and we were unable to provide you with the service you needed.
+  </p>
+
+  <p style="font-size: 18px;">
+    However, we would love to have a 1:1 call or chat with you to understand your business better and customize CODBeacon to suit your needs. We value your feedback and would like to make things right for you.
+  </p>
+
+  <ol style="font-size: 18px;">
+    <li>Go to <a href="<%= @checkout_settings_url %>">checkout settings</a></li>
+    <li>Remove the following code from the <b>Additional scripts</b> text box:</li>
+  </ol>
+
+  <div style="text-align: center;">
+    <%= image_tag(attachments['checkout.png'].url) %>
+  </div>
+
+  <p style="font-size: 18px;">
+    If you need any help or clarification, our team is just a ping away. Click the link below to chat with us instantly!
+  </p>
+
+  <p style="text-align: center;">
+    <a href="<%= @crisp_url %>" target="_blank" style="background-color: #ff6600; color: #ffffff; padding: 10px 20px; border-radius: 5px; text-decoration: none;">Chat with us now!</a>
+  </p>
+
+  <p style="font-size: 18px;">We hope to hear from you soon and have the opportunity to serve you better.</p>
+
+  <p style="font-size: 18px;">Best regards,</p>
+  <p style="font-size: 18px;">The CODBeacon Team</p>
+</div>
+</body> </html>

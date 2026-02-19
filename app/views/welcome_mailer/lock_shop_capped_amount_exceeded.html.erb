@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <p>Hello <%= @name %>,</p>
+
+    <p>
+      Your COD Order verification account is deactivated because your capped amount breached threshold amount for this month.
+    </p>
+
+    <p>
+      To unlock please increase your capped amount from <a href="https://<%= @shopify_domain %>/admin/settings/billing/subscriptions" target="_blank"> here </a> and change spending limit by clicking 3 dots against our app.
+    </p>
+
+    <p>
+      Once done kindly reach out to us over the chat or by replying this email. 
+      </p>
+      <p>
+      If you need any help or clarification, we are just a ping away.
+      <a href="<%= @crisp_url %>" target="_blank">
+        Click here to chat with us instantly!
+      </a>
+    </p>
+
+    <p>Regards,</p>
+    <p>CODBeacon Team</p>
+  </body>
+</html>
