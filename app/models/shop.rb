@@ -19,8 +19,11 @@ class Shop < ActiveRecord::Base
   has_many :abandoned_carts, dependent: :destroy
   has_many :pre_order_otps, dependent: :destroy
 
-  cache_self by: :shopify_domain
-  cache_at :setting
+  # Only enable active_model_cachers when DB is available (skip during Railway build phase)
+  unless ENV['SKIP_ACTIVE_RECORD_EAGER_LOAD'].present?
+    cache_self by: :shopify_domain
+    cache_at :setting
+  end
 
   def api_version
     ShopifyApp.configuration.api_version
