@@ -1,28 +1,28 @@
-FROM ruby:2.7.8-bullseye
+FROM ruby:2.7.2-buster
 
-# Install system dependencies
+# Fix EOL Debian Buster repositories
+RUN sed -i 's|http://deb.debian.org/debian |http://archive.debian.org/debian |g' /etc/apt/sources.list && \
+    sed -i 's|http://security.debian.org/debian-security|http://archive.debian.org/debian-security|g' /etc/apt/sources.list && \
+    sed -i '/buster-updates/d' /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/10no-check-valid-until
+
+# Install libpq-dev for pg gem and shared-mime-info for mime types
 RUN apt-get update -qq && \
     apt-get install -y --no-install-recommends \
-      build-essential \
       libpq-dev \
-      curl \
-      git \
-      gnupg2 \
       shared-mime-info \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Node.js 16.x and Yarn
-RUN curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
-    apt-get install -y --no-install-recommends nodejs && \
-    npm install -g yarn && \
-    rm -rf /var/lib/apt/lists/*
+# Install Node.js 16.x via binary and Yarn
+RUN ARCH=$(dpkg --print-architecture) && \
+    curl -fsSL https://nodejs.org/dist/v16.20.2/node-v16.20.2-linux-${ARCH}.tar.xz | tar -xJ -C /usr/local --strip-components=1 && \
+    npm install -g yarn
 
 WORKDIR /app
 
-# Install Ruby gems
+# Install Ruby gems (no --deployment to avoid vendor/bundle issues)
 COPY Gemfile Gemfile.lock ./
-RUN bundle config set --local deployment true && \
-    bundle config set --local without 'development test' && \
+RUN bundle config set --local without 'development test' && \
     bundle install --jobs 4 --retry 3
 
 # Install JS packages
@@ -34,9 +34,8 @@ COPY . .
 
 # ============================================================
 # BUILD-PHASE ASSET COMPILATION
-# We set SKIP_ACTIVE_RECORD_EAGER_LOAD so that active_model_cachers
-# in Shop model does NOT try to connect to the database during
-# eager_load. This is ONLY for the build phase.
+# SKIP_ACTIVE_RECORD_EAGER_LOAD prevents active_model_cachers
+# in Shop model from connecting to DB during eager_load.
 # ============================================================
 ENV RAILS_ENV=production \
     NODE_ENV=production \
