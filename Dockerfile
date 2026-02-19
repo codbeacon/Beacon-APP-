@@ -1,4 +1,4 @@
-FROM ruby:2.7.2-slim
+FROM ruby:2.7.8-bullseye
 
 # Install system dependencies
 RUN apt-get update -qq && \
