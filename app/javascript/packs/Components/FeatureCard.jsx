@@ -60,7 +60,8 @@ const FeatureCard = ({
     setSetting(updatedSetting);
 
     try {
-      await Api.post('/settings', updatedSetting);
+      // Rails controller expects settings wrapped in 'setting' key
+      await Api.post('/settings', { setting: updatedSetting });
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 600);
     } catch (error) {

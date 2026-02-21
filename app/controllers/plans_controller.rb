@@ -3,7 +3,15 @@ class PlansController < AuthenticatedController
 
   def upgrade
     plan = Plan.find_by(name: params['name'])
-    
+
+    unless plan
+      render json: { error: "Plan '#{params['name']}' not found" }, status: :not_found
+      return
+    end
+
+    # Initialize Shopify session before making API calls
+    @shop.init_session
+
     app_slug = ENV.fetch('SHOPIFY_APP_SLUG', 'codbeacon')
     return_url = "https://#{@shop.shopify_domain}/admin/apps/#{app_slug}?plan_id=#{plan.id}&qTab=onboarding"
 
@@ -15,7 +23,8 @@ class PlansController < AuthenticatedController
       trial_days: 0,
     )
     
-    usa_price = TwilioPricing.find_by(country_code: 'US').sms_price.to_f
+    usa_pricing = TwilioPricing.find_by(country_code: 'US')
+    usa_price = usa_pricing&.sms_price.to_f || 0.01
     capped_amt = 300
     recurring_charge.capped_amount = capped_amt
     recurring_charge.terms = "Dont worry - We wont charge anything for test SMS and charge for the number of SMS sent. For e.g if you are sending 100 SMS in United states, we will only charge $#{usa_price * 100} . SMS charges vary country to country. Please check latest SMS pricing on https://#{ENV['APP_HOST']}/pricing. You can also reach out to us for custom SMS provider integration or bulk pricing."
@@ -44,6 +53,13 @@ class PlansController < AuthenticatedController
         confirmation_url: recurring_charge.confirmation_url,
         shop: current_shopify_domain
       }
+    else
+      # Return error if charge creation failed
+      Rails.logger.error "RecurringApplicationCharge failed: #{recurring_charge.errors.full_messages.join(', ')}"
+      render json: {
+        error: "Failed to create charge",
+        details: recurring_charge.errors.full_messages
+      }, status: :unprocessable_entity
     end
   end
 
