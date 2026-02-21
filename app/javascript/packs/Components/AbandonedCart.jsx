@@ -239,7 +239,7 @@ const AbandonedCart = () => {
               >
                 <div dangerouslySetInnerHTML={{
                   __html: (setting.locked)?
-                  'Capped amount exceeded for this month, please increase your capped amount  <a href="https://'+ shop.shopify_domain+'/admin/settings/billing/subscriptions" target="_blank">here</a> <br/> Click on ... against cod king <br/> View spending limit and increase capped amount. Once done please email to us codbeacon@gmail.com or chat with us to unlock' 
+                  'Capped amount exceeded for this month, please increase your capped amount  <a href="https://'+ shop.shopify_domain+'/admin/settings/billing/subscriptions" target="_blank">here</a> <br/> Click on ... against COD Beacon <br/> View spending limit and increase capped amount. Once done please email to us codbeacon@gmail.com or chat with us to unlock' 
                   :I18n.t('admin.react_out_locked_desc')
                 }} />
               </Banner>

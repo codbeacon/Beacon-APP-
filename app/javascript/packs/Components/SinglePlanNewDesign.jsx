@@ -5,6 +5,7 @@ import {Redirect} from '@shopify/app-bridge/actions'
 import I18n from '../i18n-lang'
 import Api from '../Services/Api'
 import { MobileAcceptMajor } from '@shopify/polaris-icons'
+import './apple-theme.css';
 
 export const IconText = ({ children, icon = MobileAcceptMajor}) => {
   return (
@@ -47,7 +48,7 @@ export const Price = ({ strikePrice, price = 19.99, recommended = false}) => {
         <TextStyle variation='subdued'>$</TextStyle>
         <DisplayText size='medium'>{price}</DisplayText>
         <TextStyle variation='subdued'> /m</TextStyle>
-        { recommended && 
+        { recommended &&
           <Badge status="success">Most Popular</Badge>
         }
       </div>
@@ -55,36 +56,31 @@ export const Price = ({ strikePrice, price = 19.99, recommended = false}) => {
   )
 };
 
-const FeaturePrice = ({ strikePrice, price = 19.99, recommended = false}) => {
+// Apple-style price component
+const ApplePrice = ({ strikePrice, price = 19.99 }) => {
   return (
-    <>
-      <span style={{
-        display: 'flex',
-        alignItems: 'center',
-      }}>
-        { strikePrice && (
-          <>
-            <del style={{ display: 'flex', alignItems: 'center', marginRight: '10px', gap: '0px 0.2rem', color: 'rgb(134, 134, 134)' }}>
-              <span className="Polaris-TextStyle--variationSubdued">$</span>
-              <span className="Polaris-DisplayText Polaris-DisplayText--sizeMedium">{strikePrice}</span>
-            </del>
-          </>
-        )}
-        <span style={{ display: 'flex', alignItems: 'center' }}>
-          <li style={{ display: 'flex', alignItems: 'center', gap: '0px 0.3rem' }}>
-            <span className="Polaris-TextStyle--variationSubdued">$</span>
-            <span style={{ color: 'rgb(0, 128, 96)' }}>
-              <span className="Polaris-DisplayText Polaris-DisplayText--sizeLarge">{price}</span>
-            </span>
-            <span className="Polaris-TextStyle--variationSubdued"> /m</span>
-            { recommended && 
-              <Badge status="success">Most Popular</Badge>
-            }
-          </li>
+    <div style={{
+      display: 'flex',
+      alignItems: 'baseline',
+      justifyContent: 'center',
+      gap: '4px',
+      marginBottom: '8px'
+    }}>
+      {strikePrice && (
+        <span style={{
+          fontSize: '18px',
+          color: '#86868B',
+          textDecoration: 'line-through',
+          marginRight: '8px'
+        }}>
+          ${strikePrice}
         </span>
-      </span>
-    </>
-  )
+      )}
+      <span style={{ fontSize: '24px', fontWeight: '600', color: '#86868B' }}>$</span>
+      <span style={{ fontSize: '48px', fontWeight: '700', color: '#1D1D1F' }}>{price}</span>
+      <span style={{ fontSize: '16px', color: '#86868B' }}>/month</span>
+    </div>
+  );
 };
 
 const SinglePlanNewDesign = ({
@@ -108,12 +104,10 @@ const SinglePlanNewDesign = ({
     tabs: [tabs, setTabs],
   } = useContext(StoreContext);
 
+  const isCurrentPlan = plan.name === planKey && shop.charge_id;
+  const isProPlan = planKey === 'Pro';
+
   useEffect( () => {
-    /*
-      This is to refresh the plan in the subscription tab when user selects a new plan
-      This code will update the plan data on click of subscription tab
-    */
-    ///=== API CALL START ===///
     Api.get('/plans/opted_plan')
     .then(response => {
       if (response?.data) {
@@ -122,7 +116,6 @@ const SinglePlanNewDesign = ({
     }).catch(e => {
         return;
     });
-    ///=== API CALL END ===///
   },[]);
 
   const onPlanSelect = (name) => () => {
@@ -139,7 +132,6 @@ const SinglePlanNewDesign = ({
         // console.log(error);
       })
       .then(() => {
-        // always executed
         setLoading(false);
         setPlan('')
         setShop({
@@ -164,62 +156,197 @@ const SinglePlanNewDesign = ({
         // console.log(error);
       })
       .then(() => {
-        // always executed
         setLoading(false);
       });
   };
 
+  // Card style based on state
+  const cardStyle = {
+    background: '#FFFFFF',
+    borderRadius: '16px',
+    boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
+    border: isCurrentPlan ? '2px solid #34C759' : isProPlan ? '2px solid #007AFF' : '2px solid transparent',
+    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+    position: 'relative',
+    overflow: 'visible',
+    marginTop: isProPlan || isCurrentPlan ? '16px' : '0'
+  };
+
   return (
     <Layout.Section oneThird>
-      <Card>
-        <Card.Section>
-          <h2 className='pln-card-hdr Polaris-DisplayText--sizeMedium'>{planName}</h2>
-          <p className='pln-card-content Polaris-TextStyle--variationSubdued'>{planBriefTxt}{addSpace ? <span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> : ''}</p>
-          <p><FeaturePrice price={price} strikePrice={strikePrice} recommended={false} /></p>
-          <p style={{ marginTop: '2rem', borderTop: '1px solid rgb(225, 227, 229)', marginBottom: '2rem' }}></p>
-          <p style={{ display: 'flex', gap: '0px 0.6rem', alignItems: 'center', justifyContent: 'start' }}>
-            <span>
-              <svg viewBox="0 0 20 20" color="highlight">
-                <path d="M10 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm0-14c-3.309 0-6 2.691-6 6s2.691 6 6 6 6-2.691 6-6-2.691-6-6-6zm-1 9a.997.997 0 0 1-.707-.293l-2-2a1 1 0 1 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 1 1 1.414 1.414l-4 4A.996.996 0 0 1 9 13z"></path>
-              </svg>
-            </span>
-            <span className="Polaris-TextStyle--variationSubdued"><b>{MSG_TEXT_ARRAY[0].charAt(0)} {MSG_TEXT_ARRAY[0].substring(1, MSG_TEXT_ARRAY[0].length)}</b> per message in {MSG_TEXT_ARRAY[2]} {MSG_TEXT_ARRAY[1]}</span>
-            <span>
+      <div
+        style={cardStyle}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = 'translateY(-4px)';
+          e.currentTarget.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.12)';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = 'translateY(0)';
+          e.currentTarget.style.boxShadow = '0 2px 12px rgba(0, 0, 0, 0.08)';
+        }}
+      >
+        {/* Badge */}
+        {isCurrentPlan && (
+          <div style={{
+            position: 'absolute',
+            top: '-12px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: '#34C759',
+            color: 'white',
+            fontSize: '11px',
+            fontWeight: '600',
+            padding: '6px 16px',
+            borderRadius: '20px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px',
+            whiteSpace: 'nowrap',
+            zIndex: 10
+          }}>
+            Current Plan
+          </div>
+        )}
+        {!isCurrentPlan && isProPlan && (
+          <div style={{
+            position: 'absolute',
+            top: '-12px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: 'linear-gradient(135deg, #007AFF, #5856D6)',
+            color: 'white',
+            fontSize: '11px',
+            fontWeight: '600',
+            padding: '6px 16px',
+            borderRadius: '20px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.5px',
+            whiteSpace: 'nowrap',
+            zIndex: 10
+          }}>
+            Most Popular
+          </div>
+        )}
+
+        <Card>
+          <Card.Section>
+            {/* Plan Name */}
+            <div style={{ textAlign: 'center', marginBottom: '8px' }}>
+              <h2 style={{
+                fontSize: '32px',
+                fontWeight: '600',
+                color: '#1D1D1F',
+                margin: '16px 0 8px'
+              }}>
+                {planName}
+              </h2>
+            </div>
+
+            {/* Description */}
+            <p style={{
+              fontSize: '15px',
+              color: '#86868B',
+              textAlign: 'center',
+              lineHeight: '1.5',
+              marginBottom: '20px',
+              minHeight: '45px'
+            }}>
+              {planBriefTxt}
+            </p>
+
+            {/* Price */}
+            <ApplePrice price={price} strikePrice={strikePrice} />
+
+            {/* Divider */}
+            <div style={{
+              width: '100%',
+              height: '1px',
+              background: '#E5E5EA',
+              margin: '24px 0'
+            }} />
+
+            {/* Message pricing feature */}
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '8px 0'
+            }}>
+              <span style={{
+                width: '20px',
+                height: '20px',
+                borderRadius: '50%',
+                background: '#34C759',
+                color: 'white',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '12px',
+                flexShrink: 0
+              }}>
+                ✓
+              </span>
+              <span style={{ fontSize: '14px', color: '#1D1D1F' }}>
+                <strong>{MSG_TEXT_ARRAY[0].charAt(0)}{MSG_TEXT_ARRAY[0].substring(1)}</strong> per message in {MSG_TEXT_ARRAY[2]} {MSG_TEXT_ARRAY[1]}
+              </span>
+            </div>
+
+            {/* Rate chart link */}
+            <div style={{ textAlign: 'center', marginTop: '12px' }}>
               <Link
                 url={`https://${process.env.APP_HOST}/pricing?multiplier=${multiplier}`}
                 external={true}>
-                  Rate chart
+                View rate chart →
               </Link>
-            </span>
-          </p>
-        </Card.Section>
-        {
-          plan.name === planKey && shop.charge_id && (
+            </div>
+          </Card.Section>
+
+          {/* Action buttons */}
+          {isCurrentPlan && (
             <Card.Section>
-              <div style={{textAlign: 'center'}}>
+              <div style={{ textAlign: 'center' }}>
                 <Button loading={loading} onClick={onCancel(planKey)}>
-                  Cancel
+                  Cancel Subscription
                 </Button>
               </div>
             </Card.Section>
-          )
-        }
-        {
-          (!shop.charge_id || plan.name !== planKey) && (
+          )}
+          {!isCurrentPlan && (
             <Card.Section>
-              <div style={{textAlign: 'center'}}>
-                <Tooltip content={'Subscribe'}>
-                <Button disabled={
-                  (price<0) 
-                } primary onClick={onPlanSelect(planKey)}>
-                   {planName.includes('Free')?'Select Plan': I18n.t('admin.subscribe')}
-                </Button>
+              <div style={{ textAlign: 'center' }}>
+                <Tooltip content={'Subscribe to this plan'}>
+                  <button
+                    disabled={price < 0 || loading}
+                    onClick={onPlanSelect(planKey)}
+                    style={{
+                      background: '#007AFF',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '12px',
+                      padding: '14px 32px',
+                      fontSize: '15px',
+                      fontWeight: '600',
+                      cursor: price < 0 ? 'not-allowed' : 'pointer',
+                      opacity: price < 0 || loading ? 0.5 : 1,
+                      transition: 'background-color 0.2s ease, transform 0.2s ease',
+                      width: '100%'
+                    }}
+                    onMouseEnter={(e) => {
+                      if (price >= 0 && !loading) {
+                        e.currentTarget.style.background = '#0056CC';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = '#007AFF';
+                    }}
+                  >
+                    {loading ? 'Loading...' : (planName.includes('Free') ? 'Select Plan' : I18n.t('admin.subscribe'))}
+                  </button>
                 </Tooltip>
               </div>
             </Card.Section>
-          )
-        }
-      </Card>
+          )}
+        </Card>
+      </div>
     </Layout.Section>
   )
 }

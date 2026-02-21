@@ -5,6 +5,7 @@ import I18n from '../i18n-lang'
 import SinglePlanNewDesign, { IconText } from './SinglePlanNewDesign';
 import SinglePlan from './SinglePlan';
 import './plans.css';
+import './apple-theme.css';
 
 import {
   MobileAcceptMajor, ConnectMinor,
@@ -34,7 +35,7 @@ const FeatureLink = ({
           external={external}>
             {text}
         </Link>
-    
+
       </div>
       <div style={{
         fontSize: '12px',
@@ -87,7 +88,7 @@ const proFeatures = [
   'Pro Support 1-1 Setup',
 ]
 
-const customFeatures4 = 
+const customFeatures4 =
   [
     'Order verification via OTP',
     'Abandoned Cart Recovery Messages via SMS and Whatsapp',
@@ -119,34 +120,42 @@ const PlansNewDesign = () => {
   };
 
   const comparisonTable = (
-    <DataTable
-      columnContentTypes={[
-        'text',
-        'text',
-        'text',
-        'text',
-      ]}
-      headings={[
-        'Features',
-        'Free',
-        'Pro',
-        'Enterprise',
-      ]}
-      rows={[
-        ['Order verification via OTP', '✔️', '✔️', '✔️'],
-        ['Abandoned Cart Recovery Messages via SMS and Whatsapp', '✔️', '✔️', '✔️'],
-        ['Order confirmation and fulfillment notifications', '✔️', '✔️', '✔️'],
-        ['Unlimited Orders', '✔️', '✔️', '✔️'],
-        ['COD Fees - Add additional fees for COD orders', '❌', '✔️', '✔️'],
-        ['Setup rules to Show or hide COD payment method', '❌', '✔️', '✔️'],
-        ['Branded SMS with custom template', '❌', '❌', '✔️'],
-        ['Local SMS gateway integration', '❌', '❌', '✔️'],
-        ['Support Team', '✔️', '✔️', '✔️'],
-      ]}
-      headerRow={{
-        style: { backgroundColor: 'rgb(247, 247, 247)' },
-      }}
-    />
+    <div style={{
+      background: '#FFFFFF',
+      borderRadius: '16px',
+      boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
+      overflow: 'hidden',
+      marginTop: '24px'
+    }}>
+      <DataTable
+        columnContentTypes={[
+          'text',
+          'text',
+          'text',
+          'text',
+        ]}
+        headings={[
+          'Features',
+          'Free',
+          'Pro',
+          'Enterprise',
+        ]}
+        rows={[
+          ['Order verification via OTP', '✓', '✓', '✓'],
+          ['Abandoned Cart Recovery Messages', '✓', '✓', '✓'],
+          ['Order confirmation notifications', '✓', '✓', '✓'],
+          ['Unlimited Orders', '✓', '✓', '✓'],
+          ['COD Fees', '—', '✓', '✓'],
+          ['Show/Hide COD rules', '—', '✓', '✓'],
+          ['Branded SMS templates', '—', '—', '✓'],
+          ['Local SMS gateway', '—', '—', '✓'],
+          ['Support Team', '✓', '✓', '✓'],
+        ]}
+        headerRow={{
+          style: { backgroundColor: '#F5F5F7' },
+        }}
+      />
+    </div>
   );
 
   const customFeatures = [
@@ -160,7 +169,6 @@ const PlansNewDesign = () => {
           setTab(6+prepaidTabIncrement)
         } else {
           setTab(0)
-          //window.open('https://busy-decision-cb2.notion.site/Steps-to-configure-your-own-Twilio-account-in-COD-King-d54bc669787e4426ad8f36e28f8ff25f')
         }
       }}
       text={`Network provider integration Support`}
@@ -174,11 +182,11 @@ const PlansNewDesign = () => {
     </IconText>,
     I18n.t('admin.feature_4'),
   ]
-  
+
   const multiplier = shop.charge_multiplier && shop.charge_multiplier > 0 ? shop.charge_multiplier : 1;
 
   return (
-    <div style={{padding: 15}}>
+    <div className="apple-theme-wrapper" style={{ padding: '40px 24px' }}>
       {
         visiblePlans?.map((plan, index) => {
           const features = customFeatures.concat(
@@ -210,10 +218,25 @@ const PlansNewDesign = () => {
       {
         !visiblePlans &&
         <div className='plans-ctr'>
-          <div className='plans-ctr-hdr'>
-            <div className='plans-ctr-hdr-txt Polaris-DisplayText--sizeLarge'>Plans</div>
-            <div className='plans-ctr-hdr-sub-txt Polaris-TextStyle--variationSubdued'>Choose the plan that works best for you</div>
+          {/* Header */}
+          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+            <h1 style={{
+              fontSize: '40px',
+              fontWeight: '600',
+              color: '#1D1D1F',
+              marginBottom: '12px'
+            }}>
+              Plans
+            </h1>
+            <p style={{
+              fontSize: '18px',
+              color: '#86868B'
+            }}>
+              Choose the plan that works best for you
+            </p>
           </div>
+
+          {/* Plan Cards */}
           <div className='plans-ctr-content'>
             <Layout>
               <SinglePlanNewDesign
@@ -256,47 +279,98 @@ const PlansNewDesign = () => {
             </Layout>
           </div>
 
-          <div style={{ textAlign: 'center', margin: '20px' }}>
-            <Button onClick={handleToggleComparison} primary={!showComparison}>
-              <span style={{ display: 'flex', alignItems: 'center' }}>
-                {showComparison ? 'Hide Comparison' : 'Compare Plans'}
-                &nbsp;
-                {showComparison ? <ChevronDownIcon/> : <ChevronUpIcon/>}
-              </span>
-            </Button>
+          {/* Compare Plans Button */}
+          <div style={{ textAlign: 'center', margin: '40px 0' }}>
+            <button
+              onClick={handleToggleComparison}
+              style={{
+                background: showComparison ? '#F5F5F7' : '#007AFF',
+                color: showComparison ? '#1D1D1F' : 'white',
+                border: 'none',
+                borderRadius: '12px',
+                padding: '14px 28px',
+                fontSize: '15px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              {showComparison ? 'Hide Comparison' : 'Compare Plans'}
+              {showComparison ? <ChevronDownIcon/> : <ChevronUpIcon/>}
+            </button>
+
             {showComparison && (
-              <div>
-                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '16px' }}>
-                  <Heading>Plans Comparison</Heading>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
-                  <TextContainer>
-                    <p>Compare the features of each plan to choose the best plan for your business.</p>
-                  </TextContainer>
-                </div>
+              <div style={{ marginTop: '32px' }}>
+                <h2 style={{
+                  fontSize: '24px',
+                  fontWeight: '600',
+                  color: '#1D1D1F',
+                  marginBottom: '8px'
+                }}>
+                  Plans Comparison
+                </h2>
+                <p style={{
+                  fontSize: '15px',
+                  color: '#86868B',
+                  marginBottom: '24px'
+                }}>
+                  Compare the features of each plan to choose the best plan for your business.
+                </p>
                 {comparisonTable}
               </div>
             )}
           </div>
 
-          <div style={{textAlign: 'center'}}>
-            <div style={{width: '50%', margin: '2rem auto'}}>
-              <Card>
-                <Card.Section>
-                  <div style={{ marginBottom: '1rem' }}>
-                    <p className="Polaris-DisplayText Polaris-DisplayText--sizeMedium">Looking for more?</p>
-                  </div>
-                  <span className="Polaris-TextStyle--variationSubdued">Don't stress about any hidden fees.<br/> You'll only be charged up to $300 (max limit) through Shopify Invoice for messages you send after enabling messaging.</span>
-                  <br/>
-                  <br/>
-                  <span className="Polaris-TextStyle--variationSubdued">If you have any specific requirements, we can help you with a custom plan.</span>
-                  <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-                    <Button external onClick={() => window.$crisp.push(["do", "chat:open"])} fullWidth>
-                      Chat with us
-                    </Button>
-                  </div>
-                </Card.Section>
-              </Card>
+          {/* Looking for more card */}
+          <div style={{ textAlign: 'center' }}>
+            <div style={{
+              maxWidth: '500px',
+              margin: '40px auto',
+              background: '#FFFFFF',
+              borderRadius: '16px',
+              boxShadow: '0 2px 12px rgba(0, 0, 0, 0.08)',
+              padding: '32px'
+            }}>
+              <h3 style={{
+                fontSize: '24px',
+                fontWeight: '600',
+                color: '#1D1D1F',
+                marginBottom: '16px'
+              }}>
+                Looking for more?
+              </h3>
+              <p style={{
+                fontSize: '15px',
+                color: '#86868B',
+                lineHeight: '1.6',
+                marginBottom: '24px'
+              }}>
+                Don't stress about any hidden fees. You'll only be charged up to $300 (max limit) through Shopify Invoice for messages you send after enabling messaging.
+                <br/><br/>
+                If you have any specific requirements, we can help you with a custom plan.
+              </p>
+              <button
+                onClick={() => window.$crisp.push(["do", "chat:open"])}
+                style={{
+                  background: '#F5F5F7',
+                  color: '#007AFF',
+                  border: 'none',
+                  borderRadius: '12px',
+                  padding: '14px 32px',
+                  fontSize: '15px',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  width: '100%',
+                  transition: 'background-color 0.2s ease'
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.background = '#E8E8ED'}
+                onMouseLeave={(e) => e.currentTarget.style.background = '#F5F5F7'}
+              >
+                Chat with us
+              </button>
             </div>
           </div>
         </div>

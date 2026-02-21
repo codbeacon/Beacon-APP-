@@ -2,7 +2,13 @@ import React, { useState, useRef, useEffect } from "react";
 import CountryCode from "../../Components/CountryCode"; // Ensure this path is correct based on your project structure
 // import "./css/OtpForm.css"; // Assuming you have a CSS file for styling
 import OtpInput from "react-otp-input";
-import { MdOutlineModeEditOutline } from "react-icons/md";
+
+// Edit icon SVG (replacing react-icons to reduce bundle size)
+const EditIcon = () => (
+  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+    <path d="M14.846 1.403l3.752 3.753.625-.626a2.653 2.653 0 0 0-3.752-3.752l-.625.625zm2.029 5.472l-3.752-3.753L1.218 15.028 0 19.998l4.97-1.217L16.875 6.875z"/>
+  </svg>
+);
 import VerifiedLottiePlayer from "./assets/VerifiedLottiePlayer";
 import PhoneInput from "react-phone-input-2";
 import PhoneInputBox from "./PhoneInputBox";
@@ -299,7 +305,7 @@ const OtpForm = ({
                     style={{ cursor: "pointer", color: "blue" }}
                     onClick={onChangePhonNoBtnClick}
                   >
-                    &nbsp; <MdOutlineModeEditOutline />
+                    &nbsp; <EditIcon />
                   </span>
                 </b>
               </p>

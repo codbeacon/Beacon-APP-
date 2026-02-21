@@ -1,27 +1,45 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { camelizeKeys } from "humps";
-// import SmartLookClient from "../Components/Ops/SmartLookClient";
-import CrispChat from "../Components/Ops/CrispChat";
-import PlansNewDesign from "../Components/PlansNewDesign";
-import Plans from "../Components/Plans";
-import Help from "../Components/Help";
-import Settings from "../Components/Settings";
-import AdvancedSettings from "../Components/AdvancedSettings";
-import Logs from "../Components/Logs";
-import MessageLogs from "../Components/MessageLogs";
+import { Spinner } from "@shopify/polaris";
 import I18n from "../i18n-lang";
-import CODShowHide from "../Components/CODShowHide";
-import CODFeesSettings from "../Components/CODFeesSettings";
-import UpsellBanner from "../Components/UpsellBanner";
+
+// Eagerly loaded - needed immediately (Home tab)
 import Summary from "../Components/Summary";
-import Clarity from "../Components/Ops/Clarity";
-import AbandonedCart from "../Components/AbandonedCart";
-import SettingWrapper from "../Components/SettingWrapper";
-import Onboarding from "../Components/Onboarding";
-import OrderNotification from "../Components/OrderNotification";
-import PrepaidSettings from "../Components/PrepaidSettings";
-import CODFeesSettingsNew from "../Components/CODFeesSettingsNew";
-import Notification from "../Components/Notification";
+
+// Lazy loaded components - only loaded when tab is selected (auto code-splitting)
+// This reduces initial bundle size and improves load time
+const PlansNewDesign = lazy(() => import("../Components/PlansNewDesign"));
+const Plans = lazy(() => import("../Components/Plans"));
+const Help = lazy(() => import("../Components/Help"));
+const Logs = lazy(() => import("../Components/Logs"));
+const MessageLogs = lazy(() => import("../Components/MessageLogs"));
+const CODShowHide = lazy(() => import("../Components/CODShowHide"));
+const CODFeesSettings = lazy(() => import("../Components/CODFeesSettings"));
+const SettingWrapper = lazy(() => import("../Components/SettingWrapper"));
+const Onboarding = lazy(() => import("../Components/Onboarding"));
+const PrepaidSettings = lazy(() => import("../Components/PrepaidSettings"));
+const CODFeesSettingsNew = lazy(() => import("../Components/CODFeesSettingsNew"));
+const Notification = lazy(() => import("../Components/Notification"));
+
+// Loading fallback component
+const TabLoader = () => (
+  <div style={{
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: '60px 0',
+    minHeight: '200px'
+  }}>
+    <Spinner accessibilityLabel="Loading" size="large" />
+  </div>
+);
+
+// Wrapper to add Suspense to lazy components
+const LazyTab = ({ children }) => (
+  <Suspense fallback={<TabLoader />}>
+    {children}
+  </Suspense>
+);
 
 export const StoreContext = React.createContext(null);
 
@@ -148,26 +166,34 @@ const Store = ({
   let PLANS_NEW_DESIGN_ENABLED =
     process?.env?.PLANS_NEW_DESIGN_ENABLED?.toLowerCase() === "true";
   if (!shop.charge_id) {
-    tabsList = [PLANS_NEW_DESIGN_ENABLED ? <PlansNewDesign /> : <Plans />];
+    tabsList = [
+      <LazyTab key="plans">
+        {PLANS_NEW_DESIGN_ENABLED ? <PlansNewDesign /> : <Plans />}
+      </LazyTab>
+    ];
   } else {
     tabsList = [
-      <Summary />,
-      <SettingWrapper />,
-      <Notification />,
-      <CODShowHide />,
-      setting.cod_fee_enabled == true ? (
-        <CODFeesSettings />
-      ) : (
-        <CODFeesSettingsNew />
-      ),
+      <Summary key="summary" />,
+      <LazyTab key="settings"><SettingWrapper /></LazyTab>,
+      <LazyTab key="notification"><Notification /></LazyTab>,
+      <LazyTab key="codShowHide"><CODShowHide /></LazyTab>,
+      <LazyTab key="codFees">
+        {setting.cod_fee_enabled == true ? (
+          <CODFeesSettings />
+        ) : (
+          <CODFeesSettingsNew />
+        )}
+      </LazyTab>,
       // <OrderNotification />,
       // <AbandonedCart />,
-      <Logs />,
-      <MessageLogs />,
+      <LazyTab key="logs"><Logs /></LazyTab>,
+      <LazyTab key="messageLogs"><MessageLogs /></LazyTab>,
       // <AdvancedSettings />,
-      PLANS_NEW_DESIGN_ENABLED ? <PlansNewDesign /> : <Plans />,
-      <Help />,
-      <Onboarding />,
+      <LazyTab key="subscription">
+        {PLANS_NEW_DESIGN_ENABLED ? <PlansNewDesign /> : <Plans />}
+      </LazyTab>,
+      <LazyTab key="help"><Help /></LazyTab>,
+      <LazyTab key="onboarding"><Onboarding /></LazyTab>,
     ];
   }
 
@@ -183,7 +209,7 @@ const Store = ({
       accessibilityLabel: "COD-Prepaid",
       panelID: "prepaid-settings",
     };
-    tabsList = addAfter(tabsList, 3, <PrepaidSettings />);
+    tabsList = addAfter(tabsList, 3, <LazyTab key="prepaid"><PrepaidSettings /></LazyTab>);
     tabs = addAfter(tabs, 3, prepaid_tab);
   }
 

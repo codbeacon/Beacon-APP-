@@ -1,0 +1,1043 @@
+/* Shopify-Style Theme for COD Beacon Dashboard */
+
+/* ============================================
+   CSS Variables - Shopify Design Tokens
+   ============================================ */
+:root {
+  /* Shopify Font Stack */
+  --shopify-font: -apple-system, BlinkMacSystemFont, "San Francisco", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  /* Shopify Colors */
+  --shopify-bg: #F6F6F7;
+  --shopify-surface: #FFFFFF;
+  --shopify-primary: #008060;
+  --shopify-primary-hover: #006e52;
+  --shopify-primary-pressed: #005c45;
+  --shopify-success: #008060;
+  --shopify-warning: #B98900;
+  --shopify-critical: #D82C0D;
+  --shopify-info: #006FBB;
+  --shopify-text: #202223;
+  --shopify-text-subdued: #6D7175;
+  --shopify-border: #E1E3E5;
+  --shopify-border-subdued: #EDEEEF;
+  --shopify-interactive: #2C6ECB;
+  --shopify-focused: #005BD3;
+  --shopify-card-radius: 8px;
+  --shopify-shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.05);
+  --shopify-shadow: 0 0 0 1px rgba(63, 63, 68, 0.05), 0 1px 3px 0 rgba(63, 63, 68, 0.15);
+  --shopify-shadow-hover: 0 0 0 1px rgba(63, 63, 68, 0.05), 0 2px 5px 0 rgba(63, 63, 68, 0.15);
+  --shopify-transition: 0.2s ease;
+}
+
+/* ============================================
+   Global Font & Typography
+   ============================================ */
+body,
+.Polaris-Frame,
+.Polaris-Page,
+.Polaris-Card,
+.Polaris-Button,
+.Polaris-TextField__Input,
+.Polaris-Select__Input,
+input,
+textarea,
+select,
+button {
+  font-family: var(--shopify-font) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6,
+.Polaris-Heading,
+.Polaris-DisplayText,
+.Polaris-DisplayText--sizeLarge,
+.Polaris-DisplayText--sizeMedium,
+.Polaris-DisplayText--sizeSmall {
+  font-family: var(--shopify-font) !important;
+  font-weight: 600 !important;
+  color: var(--shopify-text) !important;
+}
+
+/* Body Text */
+p, span, div,
+.Polaris-TextStyle--variationSubdued {
+  font-family: var(--shopify-font) !important;
+}
+
+.Polaris-TextStyle--variationSubdued {
+  color: var(--shopify-text-subdued) !important;
+}
+
+/* ============================================
+   Page Background
+   ============================================ */
+.Polaris-Frame__Content {
+  background: var(--shopify-bg) !important;
+}
+
+/* ============================================
+   Shopify Card Styles
+   ============================================ */
+.Polaris-Card {
+  border-radius: var(--shopify-card-radius) !important;
+  box-shadow: var(--shopify-shadow) !important;
+  border: none !important;
+  background: var(--shopify-surface) !important;
+}
+
+.Polaris-Card:hover {
+  box-shadow: var(--shopify-shadow-hover) !important;
+}
+
+.Polaris-Card__Header {
+  padding: 16px 20px 0 !important;
+}
+
+.Polaris-Card__Section {
+  padding: 16px 20px !important;
+}
+
+.Polaris-Card__Section + .Polaris-Card__Section {
+  border-top: 1px solid var(--shopify-border-subdued) !important;
+}
+
+/* ============================================
+   Shopify Button Styles
+   ============================================ */
+.Polaris-Button {
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+  transition: all var(--shopify-transition) !important;
+}
+
+.Polaris-Button--primary {
+  background: var(--shopify-primary) !important;
+  border-color: var(--shopify-primary) !important;
+  color: white !important;
+}
+
+.Polaris-Button--primary:hover {
+  background: var(--shopify-primary-hover) !important;
+  border-color: var(--shopify-primary-hover) !important;
+}
+
+.Polaris-Button--primary:active {
+  background: var(--shopify-primary-pressed) !important;
+}
+
+.Polaris-Button--destructive {
+  background: var(--shopify-critical) !important;
+  border-color: var(--shopify-critical) !important;
+}
+
+.Polaris-Button--plain {
+  color: var(--shopify-interactive) !important;
+}
+
+.Polaris-Button--plain:hover {
+  text-decoration: underline !important;
+}
+
+/* ============================================
+   Shopify Form Inputs
+   ============================================ */
+.Polaris-TextField__Input,
+.Polaris-Select__Input,
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+textarea {
+  background: var(--shopify-surface) !important;
+  border: 1px solid var(--shopify-border) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  color: var(--shopify-text) !important;
+  transition: border-color var(--shopify-transition), box-shadow var(--shopify-transition) !important;
+}
+
+.Polaris-TextField__Input:focus,
+.Polaris-Select__Input:focus,
+input:focus,
+textarea:focus {
+  border-color: var(--shopify-focused) !important;
+  box-shadow: 0 0 0 1px var(--shopify-focused) !important;
+  outline: none !important;
+}
+
+.Polaris-TextField__Backdrop {
+  border-radius: 4px !important;
+  border: 1px solid var(--shopify-border) !important;
+}
+
+.Polaris-TextField--focus .Polaris-TextField__Backdrop {
+  border-color: var(--shopify-focused) !important;
+  box-shadow: 0 0 0 1px var(--shopify-focused) !important;
+}
+
+/* Select dropdown */
+.Polaris-Select__Backdrop {
+  border-radius: 4px !important;
+  border: 1px solid var(--shopify-border) !important;
+}
+
+.Polaris-Select--focused .Polaris-Select__Backdrop {
+  border-color: var(--shopify-focused) !important;
+  box-shadow: 0 0 0 1px var(--shopify-focused) !important;
+}
+
+/* ============================================
+   Shopify Labels
+   ============================================ */
+.Polaris-Label__Text {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--shopify-text) !important;
+  margin-bottom: 4px !important;
+}
+
+.Polaris-Labelled__HelpText {
+  font-size: 13px !important;
+  color: var(--shopify-text-subdued) !important;
+  margin-top: 4px !important;
+}
+
+/* ============================================
+   Shopify Checkbox & Radio
+   ============================================ */
+.Polaris-Checkbox__Input:checked + .Polaris-Checkbox__Backdrop {
+  background: var(--shopify-primary) !important;
+  border-color: var(--shopify-primary) !important;
+}
+
+.Polaris-Checkbox__Backdrop {
+  border-radius: 4px !important;
+  border: 1px solid var(--shopify-border) !important;
+}
+
+.Polaris-Checkbox__Input:focus + .Polaris-Checkbox__Backdrop {
+  box-shadow: 0 0 0 1px var(--shopify-focused) !important;
+}
+
+.Polaris-RadioButton__Input:checked + .Polaris-RadioButton__Backdrop {
+  border-color: var(--shopify-primary) !important;
+}
+
+.Polaris-RadioButton__Input:checked + .Polaris-RadioButton__Backdrop::after {
+  background: var(--shopify-primary) !important;
+}
+
+/* ============================================
+   Shopify Tabs
+   ============================================ */
+.Polaris-Tabs__Tab {
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  font-weight: 400 !important;
+  color: var(--shopify-text-subdued) !important;
+  border-bottom: 2px solid transparent !important;
+  transition: all var(--shopify-transition) !important;
+}
+
+.Polaris-Tabs__Tab:hover {
+  background: transparent !important;
+  color: var(--shopify-text) !important;
+}
+
+.Polaris-Tabs__Tab--selected {
+  background: transparent !important;
+  color: var(--shopify-text) !important;
+  border-bottom-color: var(--shopify-primary) !important;
+  font-weight: 500 !important;
+}
+
+.Polaris-Tabs__TabContainer {
+  border-bottom: 1px solid var(--shopify-border) !important;
+}
+
+/* ============================================
+   Shopify Badge
+   ============================================ */
+.Polaris-Badge {
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+}
+
+.Polaris-Badge--statusSuccess {
+  background: #AEE9D1 !important;
+  color: #0D5744 !important;
+}
+
+.Polaris-Badge--statusInfo {
+  background: #A4E8F2 !important;
+  color: #00454F !important;
+}
+
+.Polaris-Badge--statusWarning {
+  background: #FFD79D !important;
+  color: #4D3800 !important;
+}
+
+.Polaris-Badge--statusCritical {
+  background: #FED3D1 !important;
+  color: #561C11 !important;
+}
+
+.Polaris-Badge--statusAttention {
+  background: #FFEA8A !important;
+  color: #4D3800 !important;
+}
+
+/* ============================================
+   Shopify Banner
+   ============================================ */
+.Polaris-Banner {
+  border-radius: var(--shopify-card-radius) !important;
+  border-left: 4px solid !important;
+}
+
+.Polaris-Banner--statusInfo {
+  background: #EBF5FA !important;
+  border-left-color: var(--shopify-info) !important;
+}
+
+.Polaris-Banner--statusSuccess {
+  background: #E3F1DF !important;
+  border-left-color: var(--shopify-success) !important;
+}
+
+.Polaris-Banner--statusWarning {
+  background: #FCF1CD !important;
+  border-left-color: var(--shopify-warning) !important;
+}
+
+.Polaris-Banner--statusCritical {
+  background: #FFF4F4 !important;
+  border-left-color: var(--shopify-critical) !important;
+}
+
+/* ============================================
+   Shopify Contextual Save Bar
+   ============================================ */
+.Polaris-Frame-ContextualSaveBar {
+  background: #1A1C1D !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+.Polaris-Frame-ContextualSaveBar__Message {
+  color: white !important;
+  font-weight: 400 !important;
+}
+
+.Polaris-Frame-ContextualSaveBar__DiscardAction .Polaris-Button {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  color: white !important;
+  border-radius: 4px !important;
+}
+
+.Polaris-Frame-ContextualSaveBar__DiscardAction .Polaris-Button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.Polaris-Frame-ContextualSaveBar__SaveAction .Polaris-Button {
+  background: var(--shopify-primary) !important;
+  border: none !important;
+  border-radius: 4px !important;
+  color: white !important;
+}
+
+.Polaris-Frame-ContextualSaveBar__SaveAction .Polaris-Button:hover {
+  background: var(--shopify-primary-hover) !important;
+}
+
+/* ============================================
+   Shopify Links
+   ============================================ */
+.Polaris-Link {
+  color: var(--shopify-interactive) !important;
+  text-decoration: none !important;
+}
+
+.Polaris-Link:hover {
+  text-decoration: underline !important;
+  color: var(--shopify-focused) !important;
+}
+
+/* ============================================
+   Shopify Modal
+   ============================================ */
+.Polaris-Modal-Dialog__Modal {
+  border-radius: var(--shopify-card-radius) !important;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.2), 0 0 1px rgba(0, 0, 0, 0.2) !important;
+}
+
+.Polaris-Modal-Header {
+  border-bottom: 1px solid var(--shopify-border) !important;
+  padding: 16px 20px !important;
+}
+
+.Polaris-Modal-Footer {
+  border-top: 1px solid var(--shopify-border) !important;
+  padding: 16px 20px !important;
+}
+
+/* ============================================
+   Shopify Toast
+   ============================================ */
+.Polaris-Frame-Toast {
+  background: #202223 !important;
+  border-radius: var(--shopify-card-radius) !important;
+}
+
+.Polaris-Frame-Toast__Content {
+  color: white !important;
+}
+
+/* ============================================
+   Shopify Data Table
+   ============================================ */
+.Polaris-DataTable {
+  border-radius: var(--shopify-card-radius) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--shopify-border) !important;
+}
+
+.Polaris-DataTable__Cell {
+  font-size: 14px !important;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid var(--shopify-border-subdued) !important;
+}
+
+.Polaris-DataTable__Cell--header {
+  background: var(--shopify-bg) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--shopify-text-subdued) !important;
+}
+
+.Polaris-DataTable__TableRow:hover .Polaris-DataTable__Cell {
+  background: var(--shopify-bg) !important;
+}
+
+/* ============================================
+   Shopify Page Header
+   ============================================ */
+.Polaris-Page-Header__Title {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: var(--shopify-text) !important;
+}
+
+.Polaris-Page-Header {
+  padding: 16px 0 !important;
+}
+
+/* ============================================
+   Shopify Icon
+   ============================================ */
+.Polaris-Icon svg {
+  fill: var(--shopify-text-subdued) !important;
+}
+
+.Polaris-Icon--colorPrimary svg {
+  fill: var(--shopify-primary) !important;
+}
+
+.Polaris-Icon--colorSuccess svg {
+  fill: var(--shopify-success) !important;
+}
+
+.Polaris-Icon--colorWarning svg {
+  fill: var(--shopify-warning) !important;
+}
+
+.Polaris-Icon--colorCritical svg {
+  fill: var(--shopify-critical) !important;
+}
+
+/* ============================================
+   Shopify Spinner
+   ============================================ */
+.Polaris-Spinner svg {
+  fill: var(--shopify-primary) !important;
+}
+
+/* ============================================
+   Shopify Resource List
+   ============================================ */
+.Polaris-ResourceItem {
+  border-radius: 0 !important;
+}
+
+.Polaris-ResourceItem:hover {
+  background: var(--shopify-bg) !important;
+}
+
+.Polaris-ResourceItem--selected {
+  background: #F2F7FE !important;
+}
+
+/* ============================================
+   Shopify Empty State
+   ============================================ */
+.Polaris-EmptyState {
+  padding: 32px !important;
+}
+
+.Polaris-EmptyState__Text {
+  color: var(--shopify-text-subdued) !important;
+  font-size: 14px !important;
+}
+
+/* ============================================
+   Shopify Popover
+   ============================================ */
+.Polaris-Popover__Content {
+  border-radius: var(--shopify-card-radius) !important;
+  box-shadow: var(--shopify-shadow-hover) !important;
+}
+
+/* ============================================
+   Shopify Tooltip
+   ============================================ */
+.Polaris-Tooltip-TooltipOverlay {
+  background: #202223 !important;
+  border-radius: 4px !important;
+  padding: 8px 12px !important;
+}
+
+.Polaris-Tooltip-TooltipOverlay__Content {
+  font-size: 13px !important;
+  color: white !important;
+}
+
+/* ============================================
+   Shopify Progress Bar
+   ============================================ */
+.Polaris-ProgressBar {
+  height: 4px !important;
+  border-radius: 2px !important;
+  background: var(--shopify-border) !important;
+}
+
+.Polaris-ProgressBar__Indicator {
+  border-radius: 2px !important;
+  background: var(--shopify-primary) !important;
+}
+
+/* ============================================
+   Shopify Tag
+   ============================================ */
+.Polaris-Tag {
+  background: var(--shopify-bg) !important;
+  border: 1px solid var(--shopify-border) !important;
+  border-radius: 4px !important;
+  padding: 4px 8px !important;
+  font-size: 13px !important;
+  color: var(--shopify-text) !important;
+}
+
+.Polaris-Tag:hover {
+  background: var(--shopify-border-subdued) !important;
+}
+
+/* ============================================
+   Shopify Pagination
+   ============================================ */
+.Polaris-Pagination__Button {
+  border-radius: 4px !important;
+}
+
+/* ============================================
+   Shopify Setting Toggle
+   ============================================ */
+.Polaris-SettingToggle {
+  border-radius: var(--shopify-card-radius) !important;
+  box-shadow: var(--shopify-shadow) !important;
+}
+
+/* ============================================
+   Custom Feature Cards (Shopify Style)
+   ============================================ */
+.feature-card {
+  background: var(--shopify-surface);
+  border-radius: var(--shopify-card-radius);
+  box-shadow: var(--shopify-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+}
+
+.feature-card:hover {
+  box-shadow: var(--shopify-shadow-hover);
+}
+
+.feature-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.feature-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--shopify-text);
+  margin: 0;
+}
+
+.feature-card-description {
+  font-size: 13px;
+  color: var(--shopify-text-subdued);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  flex-grow: 1;
+}
+
+.feature-card-link {
+  font-size: 13px;
+  color: var(--shopify-interactive);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.feature-card-link:hover {
+  text-decoration: underline;
+}
+
+/* Feature Cards Grid */
+.feature-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* ============================================
+   Custom Plan Cards (Shopify Style)
+   ============================================ */
+.apple-plan-card {
+  background: var(--shopify-surface);
+  border-radius: var(--shopify-card-radius);
+  box-shadow: var(--shopify-shadow);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  border: 1px solid var(--shopify-border);
+}
+
+.apple-plan-card:hover {
+  box-shadow: var(--shopify-shadow-hover);
+}
+
+.apple-plan-card.recommended {
+  border-color: var(--shopify-primary);
+  border-width: 2px;
+}
+
+.apple-plan-card.current {
+  border-color: var(--shopify-success);
+  border-width: 2px;
+}
+
+.apple-plan-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--shopify-primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+.apple-plan-badge.current {
+  background: var(--shopify-success);
+}
+
+.apple-plan-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--shopify-text);
+  margin: 12px 0 4px;
+}
+
+.apple-plan-description {
+  font-size: 13px;
+  color: var(--shopify-text-subdued);
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.apple-plan-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.apple-plan-price-strike {
+  font-size: 14px;
+  color: var(--shopify-text-subdued);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+
+.apple-plan-price-amount {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--shopify-text);
+}
+
+.apple-plan-price-currency {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--shopify-text-subdued);
+}
+
+.apple-plan-price-period {
+  font-size: 14px;
+  color: var(--shopify-text-subdued);
+}
+
+.apple-plan-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--shopify-border);
+  margin: 16px 0;
+}
+
+.apple-plan-features {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.apple-plan-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--shopify-text);
+}
+
+.apple-plan-feature-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--shopify-success);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.apple-plan-feature-icon.disabled {
+  background: var(--shopify-border);
+  color: var(--shopify-text-subdued);
+}
+
+.apple-plan-cta {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Plans Grid */
+.apple-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.apple-plans-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.apple-plans-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--shopify-text);
+  margin-bottom: 4px;
+}
+
+.apple-plans-subtitle {
+  font-size: 14px;
+  color: var(--shopify-text-subdued);
+}
+
+/* ============================================
+   Custom Stats Cards (Shopify Style)
+   ============================================ */
+.apple-stats-card {
+  background: var(--shopify-surface);
+  border-radius: var(--shopify-card-radius);
+  box-shadow: var(--shopify-shadow);
+  padding: 16px 20px;
+}
+
+.apple-stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.apple-stats-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--shopify-text);
+}
+
+.apple-stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--shopify-border-subdued);
+}
+
+.apple-stats-row:last-child {
+  border-bottom: none;
+}
+
+.apple-stats-label {
+  font-size: 13px;
+  color: var(--shopify-text-subdued);
+}
+
+.apple-stats-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--shopify-text);
+}
+
+/* ============================================
+   Custom Buttons (Shopify Style)
+   ============================================ */
+.apple-button {
+  background: var(--shopify-primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--shopify-transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.apple-button:hover {
+  background: var(--shopify-primary-hover);
+}
+
+.apple-button:active {
+  background: var(--shopify-primary-pressed);
+}
+
+.apple-button.secondary {
+  background: var(--shopify-surface);
+  color: var(--shopify-text);
+  border: 1px solid var(--shopify-border);
+}
+
+.apple-button.secondary:hover {
+  background: var(--shopify-bg);
+}
+
+.apple-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.apple-button.full-width {
+  width: 100%;
+}
+
+/* ============================================
+   Custom Toggle (Shopify Style)
+   ============================================ */
+.apple-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.apple-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.apple-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--shopify-border);
+  transition: background-color var(--shopify-transition);
+  border-radius: 20px;
+}
+
+.apple-toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  transition: transform var(--shopify-transition);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.apple-toggle input:checked + .apple-toggle-slider {
+  background-color: var(--shopify-primary);
+}
+
+.apple-toggle input:checked + .apple-toggle-slider:before {
+  transform: translateX(16px);
+}
+
+.apple-toggle input:disabled + .apple-toggle-slider {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Comparison Table (Shopify Style)
+   ============================================ */
+.apple-comparison-table {
+  background: var(--shopify-surface);
+  border-radius: var(--shopify-card-radius);
+  box-shadow: var(--shopify-shadow);
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.apple-comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.apple-comparison-table th,
+.apple-comparison-table td {
+  padding: 12px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--shopify-border-subdued);
+  font-size: 13px;
+}
+
+.apple-comparison-table th {
+  background: var(--shopify-bg);
+  font-weight: 600;
+  color: var(--shopify-text);
+}
+
+.apple-comparison-table td:first-child {
+  text-align: left;
+  font-weight: 500;
+}
+
+/* ============================================
+   Loading States
+   ============================================ */
+.apple-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.apple-saving-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--shopify-text-subdued);
+}
+
+@keyframes shopify-spin {
+  to { transform: rotate(360deg); }
+}
+
+.apple-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--shopify-border);
+  border-top-color: var(--shopify-primary);
+  border-radius: 50%;
+  animation: shopify-spin 0.6s linear infinite;
+}
+
+/* ============================================
+   Clean Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--shopify-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C9CCCF;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+@media (max-width: 768px) {
+  .feature-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apple-plans-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .apple-plan-price-amount {
+    font-size: 28px;
+  }
+
+  .Polaris-Card__Section {
+    padding: 12px 16px !important;
+  }
+}

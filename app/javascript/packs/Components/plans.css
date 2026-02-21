@@ -1,28 +1,215 @@
+/* Apple-Style Plans Page */
+
 .plans-ctr {
     display: flex;
     flex-direction: column;
+    background-color: #F5F5F7;
+    padding: 40px 24px;
+    min-height: 100vh;
 }
+
 .plans-ctr-hdr {
     text-align: center;
     width: 100%;
     display: flex;
     flex-direction: column;
+    margin-bottom: 40px;
 }
+
 .plans-ctr-hdr-txt {
     width: 100%;
+    font-size: 40px;
+    font-weight: 600;
+    color: #1D1D1F;
+    margin-bottom: 12px;
 }
+
 .plans-ctr-hdr-sub-txt {
     width: 100%;
+    font-size: 18px;
+    color: #86868B;
 }
+
 .plans-ctr-content {
     margin-top: 16px;
     width: 100%;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
 }
+
+/* Plan Card Styles */
 .pln-card-content {
     margin-top: 1rem;
     margin-bottom: 1rem;
+    font-size: 15px;
+    color: #86868B;
+    line-height: 1.5;
 }
+
 .pln-card-hdr {
-    font-size: 28px;
-    font-weight: 400;
+    font-size: 32px;
+    font-weight: 600;
+    color: #1D1D1F;
+}
+
+/* Override Polaris Card for Apple style */
+.plans-ctr .Polaris-Card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+}
+
+.plans-ctr .Polaris-Card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.plans-ctr .Polaris-Card--recommended,
+.plans-ctr .Polaris-Card.recommended {
+    border-color: #007AFF;
+}
+
+.plans-ctr .Polaris-Card__Section {
+    padding: 24px;
+}
+
+/* Price styling */
+.plans-ctr .Polaris-DisplayText--sizeLarge {
+    font-size: 48px;
+    font-weight: 700;
+    color: #1D1D1F;
+}
+
+.plans-ctr .Polaris-DisplayText--sizeMedium {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Feature list check icon */
+.plans-ctr svg[viewBox="0 0 20 20"] {
+    width: 20px;
+    height: 20px;
+    fill: #34C759;
+}
+
+/* Button styling */
+.plans-ctr .Polaris-Button--primary {
+    background: #007AFF;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    border: none;
+}
+
+.plans-ctr .Polaris-Button--primary:hover {
+    background: #0056CC;
+}
+
+.plans-ctr .Polaris-Button--primary:active {
+    transform: scale(0.98);
+}
+
+.plans-ctr .Polaris-Button {
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+/* Comparison section */
+.plans-ctr .Polaris-DataTable {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.plans-ctr .Polaris-DataTable__Table {
+    border-collapse: collapse;
+}
+
+.plans-ctr .Polaris-DataTable__Cell {
+    padding: 16px;
+    border-bottom: 1px solid #E5E5EA;
+}
+
+.plans-ctr .Polaris-DataTable__Cell--header {
+    background: #F5F5F7;
+    font-weight: 600;
+    color: #1D1D1F;
+}
+
+/* Looking for more card */
+.plans-ctr .looking-for-more {
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    text-align: center;
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+/* Badge styles */
+.apple-plan-badge-wrapper {
+    position: relative;
+}
+
+.apple-plan-popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #007AFF, #5856D6);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.apple-current-plan-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #34C759;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .plans-ctr-hdr-txt {
+        font-size: 28px;
+    }
+
+    .plans-ctr-hdr-sub-txt {
+        font-size: 16px;
+    }
+
+    .pln-card-hdr {
+        font-size: 24px;
+    }
+
+    .plans-ctr .Polaris-DisplayText--sizeLarge {
+        font-size: 36px;
+    }
 }

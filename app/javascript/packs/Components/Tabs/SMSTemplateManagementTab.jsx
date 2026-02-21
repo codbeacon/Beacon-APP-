@@ -1,12 +1,7 @@
-import { Page, Card, DataTable, Badge, Button } from "@shopify/polaris";
+import { Page, Card, DataTable, Badge, Button, Icon } from "@shopify/polaris";
 import React, { useState, useEffect } from "react";
-import { FaWhatsapp } from "react-icons/fa";
-import { MdContentCopy } from "react-icons/md";
-import { MdOutlineTextsms } from "react-icons/md";
-import { SlRefresh } from "react-icons/sl";
+import { DuplicateMinor, RefreshMinor, EditMinor, DeleteMinor } from "@shopify/polaris-icons";
 import CommonModal from "../CommonModal"; // Import the modal component
-import { FaRegEdit } from "react-icons/fa";
-import { RiDeleteBinLine } from "react-icons/ri";
 
 import CreateTemplateForm from "./Modals/createTemplateModal";
 function SMSTemplateManagementTab() {
@@ -20,14 +15,14 @@ function SMSTemplateManagementTab() {
         jdsfgjshkghdskfgh9w84yrt9834u0824u
         <Button
           plain
-          icon={MdContentCopy}
+          icon={DuplicateMinor}
           onClick={() =>
             navigator.clipboard.writeText("jdsfgjshkghdskfgh9w84yrt9834u0824u")
           }
         ></Button>
       </>,
       <>
-        <FaRegEdit /> &nbsp; <RiDeleteBinLine />
+        <Icon source={EditMinor} /> &nbsp; <Icon source={DeleteMinor} />
       </>,
     ],
     [
@@ -40,14 +35,14 @@ function SMSTemplateManagementTab() {
         <Button
           // loading
           plain
-          icon={MdContentCopy}
+          icon={DuplicateMinor}
           onClick={() =>
             navigator.clipboard.writeText("abcdwertyuiosdfghjdxcvbnfghj")
           }
         ></Button>
       </>,
       <>
-        <FaRegEdit /> &nbsp; <RiDeleteBinLine />
+        <Icon source={EditMinor} /> &nbsp; <Icon source={DeleteMinor} />
       </>,
     ],
   ];
@@ -102,7 +97,7 @@ function SMSTemplateManagementTab() {
       }}
       secondaryActions={[
         {
-          content: <SlRefresh />,
+          content: <Icon source={RefreshMinor} />,
           onAction: () => console.log("Refresh clicked"),
         },
       ]}

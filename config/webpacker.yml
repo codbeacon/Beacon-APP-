@@ -93,7 +93,7 @@ production:
   webpack_compile_output: true
   resolved_paths: []
   cache_manifest: true
-  extract_css: false
+  extract_css: true
   compile: false
 
   extensions:

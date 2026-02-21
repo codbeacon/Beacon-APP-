@@ -12,13 +12,18 @@ import Home from './Pages/Home'
 import StoreProvicer from './Context/Store';
 
 import '@shopify/polaris/dist/styles.css';
-import { onLCP, onINP, onCLS } from "web-vitals";
+import './Components/apple-theme.css';
 
-console.log("Print CWV");
-onCLS(console.log);
-onINP(console.log);
-onLCP(console.log);
-console.log("Print CWV Ends...");
+// Web Vitals - Only log in development mode (auto-detected)
+if (process.env.NODE_ENV === 'development') {
+  import('web-vitals').then(({ onLCP, onINP, onCLS }) => {
+    console.log("Print CWV");
+    onCLS(console.log);
+    onINP(console.log);
+    onLCP(console.log);
+    console.log("Print CWV Ends...");
+  });
+}
 
 const theme = {
   logo: {

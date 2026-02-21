@@ -9,7 +9,7 @@ module SmsServices
   #             ENV['VEEVOTECH_SENDER_ID'],
   #           {
   #             to: '+923005703028',
-  #             body: 'Hello from COD King'
+  #             body: 'Hello from COD Beacon'
   #           }
   #           )
 

@@ -28,7 +28,7 @@ import Movider from "../Integrations/Movider";
 import { StoreContext } from "../../Context/Store";
 
 const providers = [
-  { label: "Cod King", value: "" },
+  { label: "COD Beacon", value: "" },
   { label: "Twilio (Global)", value: "SmsServices::TwilioSmsService" },
   { label: "Wavecell (Global)", value: "SmsServices::WavecellSmsService" },
   {
@@ -150,7 +150,7 @@ const NetworkSettingTab = () => {
                   <>
                     {setting.provider != null &&
                       setting.provider != "" &&
-                      setting.provider != "Cod King" && (
+                      setting.provider != "COD Beacon" && (
                         <TextStyle variation="subdued">
                           Please upgrade to the &nbsp;
                           <Link onClick={() => setTab(7 + prepaidTabIncrement)}>

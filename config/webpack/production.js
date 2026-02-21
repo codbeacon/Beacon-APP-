@@ -4,13 +4,27 @@ const CompressionPlugin = require("compression-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const environment = require('./environment')
 
+// Brotli compression (primary - smaller files)
 environment.plugins.prepend(
-    "Compression",
+    "CompressionBrotli",
     new CompressionPlugin({
         filename: "[path].br[query]",
         algorithm: "brotliCompress",
-        test: /\.(ts|tsx|js|jsx|css|scss|png|jpeg|jpg|svg|eot|woff|woff2|ttf|otf)$/,
+        test: /\.(ts|tsx|js|jsx|css|scss|html|json)$/,
         compressionOptions: { level: 11 },
+        threshold: 10240,
+        minRatio: 0.8,
+        deleteOriginalAssets: false,
+    })
+);
+
+// Gzip compression (fallback for older browsers)
+environment.plugins.prepend(
+    "CompressionGzip",
+    new CompressionPlugin({
+        filename: "[path].gz[query]",
+        algorithm: "gzip",
+        test: /\.(ts|tsx|js|jsx|css|scss|html|json)$/,
         threshold: 10240,
         minRatio: 0.8,
         deleteOriginalAssets: false,
