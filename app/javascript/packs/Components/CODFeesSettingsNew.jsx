@@ -82,9 +82,6 @@ const CODFeesSettingsNew = () => {
   });
 
 
-  const onYoutubeClick = () => {
-    window.open('https://www.youtube.com/watch?v=I22U3fj6vKo')
-  }
 
   const shippingUrl = `https://${shop.shopify_domain}/admin/settings/shipping`
 
@@ -222,11 +219,18 @@ const CODFeesSettingsNew = () => {
            <br/>
            <p>Need help Setting it up <Link external onClick={() => window.$crisp.push(["do", "chat:open"])}>Chat with us</Link></p>
            </Card>
-           <Card stacked>
-           <iframe width="100%" height="200px" src="https://www.youtube.com/embed/I22U3fj6vKo"/>
-           <p> <b>Step by Step tutorial to setup COD fees in 1 minute.</b></p>
+           <Card sectioned>
+           <Heading>Quick Setup Summary</Heading>
            <br/>
-           <Button primary onClick={onYoutubeClick}>Open Video in New Tab</Button>
+           <List type="number">
+             <List.Item>Go to <b>Shopify Admin → Settings → Shipping</b></List.Item>
+             <List.Item>Click on your <b>General Shipping Profile</b></List.Item>
+             <List.Item>Click <b>Add Rate</b> and name it with your COD keyword (e.g. "Cash")</List.Item>
+             <List.Item>Set the COD fee amount and save</List.Item>
+             <List.Item>Come back here and enable COD Fees below</List.Item>
+           </List>
+           <br/>
+           <TextStyle variation="subdued">Setup typically takes under 2 minutes.</TextStyle>
            </Card>
            </FormLayout.Group>
            <Card sectioned>

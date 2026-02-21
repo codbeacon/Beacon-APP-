@@ -21,11 +21,15 @@ class PlansController < AuthenticatedController
     recurring_charge.terms = "Dont worry - We wont charge anything for test SMS and charge for the number of SMS sent. For e.g if you are sending 100 SMS in United states, we will only charge $#{usa_price * 100} . SMS charges vary country to country. Please check latest SMS pricing on https://#{ENV['APP_HOST']}/pricing. You can also reach out to us for custom SMS provider integration or bulk pricing."
     
     if recurring_charge.save
-      client = Slack::Notifier.new ENV['SLACK_WEBHOOK']
-      client.ping(
-        text: "*Charge Initiated* \n Store: #{@shop.primary_domain.presence || @shop.shopify_domain} \n Plan: #{plan.name} \n Amount: #{plan.price} \n Capped Amount: #{capped_amt} ",
-        channel: ENV['SLACK_INSTALLS_CHANNEL']
-      )
+      begin
+        client = Slack::Notifier.new ENV['SLACK_WEBHOOK']
+        client.ping(
+          text: "*Charge Initiated* \n Store: #{@shop.primary_domain.presence || @shop.shopify_domain} \n Plan: #{plan.name} \n Amount: #{plan.price} \n Capped Amount: #{capped_amt} ",
+          channel: ENV['SLACK_INSTALLS_CHANNEL']
+        )
+      rescue => e
+        Rails.logger.warn "Slack notification failed: #{e.message}"
+      end
       @shop.update({
         max_orders: params[:orders]
       })

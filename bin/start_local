@@ -1,6 +1,14 @@
 #!/bin/bash
 # Start local development environment
 
+# Cleanup function
+cleanup() {
+  echo "Shutting down..."
+  kill $NGROK_PID 2>/dev/null
+  exit 0
+}
+trap cleanup SIGINT SIGTERM EXIT
+
 # 1. Start ngrok in background
 echo "Starting ngrok..."
 ngrok http --url=unhurrying-ingrately-norman.ngrok-free.dev 5000 > ngrok.log 2>&1 &
@@ -14,6 +22,3 @@ export APP_HOST=unhurrying-ingrately-norman.ngrok-free.dev
 export NODE_OPTIONS=--openssl-legacy-provider
 
 PORT=5000 bundle exec foreman start -f Procfile.dev
-
-# Cleanup on exit
-kill $NGROK_PID
