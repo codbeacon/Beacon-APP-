@@ -1,7 +1,6 @@
 Rails.application.configure do
-  config.hosts << "964c-223-185-134-254.ngrok-free.app"
-  #config.hosts << "amank.in.ngrok.io"
-
+  config.hosts.clear # Allows any ngrok or local host URL for development
+  config.hosts << ENV['APP_HOST'] if ENV['APP_HOST'].present?
   # Settings specified here will take precedence over those in config/application.rb.
 
   # In the development environment your application's code is reloaded on

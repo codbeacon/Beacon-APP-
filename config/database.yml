@@ -23,7 +23,11 @@ default: &default
   password:
 
 development:
-  <<: *default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  password:
+  url: <%= ENV['DATABASE_URL'] %>
   database: cod_confirm_development
 
   # Connect on a TCP socket. Omitted by default since the client uses a
@@ -48,7 +52,10 @@ development:
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  password:
   database: cod_confirm_test
 
 production:

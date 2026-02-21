@@ -1,4 +1,4 @@
-require 'platform-api'
+# require 'platform-api'
 module SidekiqJobs
 
     class RestartAppJob < ActiveJob::Base

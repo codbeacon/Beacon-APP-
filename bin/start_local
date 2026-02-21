@@ -1,0 +1,19 @@
+#!/bin/bash
+# Start local development environment
+
+# 1. Start ngrok in background
+echo "Starting ngrok..."
+ngrok http --url=unhurrying-ingrately-norman.ngrok-free.dev 5000 > ngrok.log 2>&1 &
+NGROK_PID=$!
+echo "Ngrok started with PID $NGROK_PID. Logs in ngrok.log."
+
+# 2. Start Rails & Sidekiq via Foreman
+echo "Starting Rails & Sidekiq..."
+# Ensure APP_HOST is set to the ngrok domain
+export APP_HOST=unhurrying-ingrately-norman.ngrok-free.dev
+export NODE_OPTIONS=--openssl-legacy-provider
+
+PORT=5000 bundle exec foreman start -f Procfile.dev
+
+# Cleanup on exit
+kill $NGROK_PID

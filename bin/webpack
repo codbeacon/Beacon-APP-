@@ -7,7 +7,27 @@ require "pathname"
 ENV["BUNDLE_GEMFILE"] ||= File.expand_path("../../Gemfile",
   Pathname.new(__FILE__).realpath)
 
+require "logger"
 require "bundler/setup"
+
+require "yaml"
+require "psych"
+module Psych
+  class << self
+    alias_method :safe_load, :unsafe_load if respond_to?(:unsafe_load)
+    alias_method :load, :unsafe_load if respond_to?(:unsafe_load)
+  end
+end
+module YAML
+  class << self
+    def load_file(filepath, **kwargs)
+      kwargs[:aliases] = true
+      Psych.unsafe_load_file(filepath, **kwargs)
+    rescue ArgumentError
+      Psych.unsafe_load_file(filepath)
+    end
+  end
+end
 
 require "webpacker"
 require "webpacker/webpack_runner"

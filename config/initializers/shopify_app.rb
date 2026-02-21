@@ -34,7 +34,7 @@ ShopifyApp.configure do |config|
   # https://help.shopify.com/en/api/getting-started/authentication/oauth/scopes
   config.embedded_app = true
   config.after_authenticate_job = false
-  config.api_version = '2024-07'
+  config.api_version = '2026-01'
   config.shop_session_repository = 'Shop'
   config.allow_jwt_authentication = true
   config.allow_cookie_authentication = false
@@ -46,18 +46,18 @@ ShopifyApp.configure do |config|
   }]
   config.webhooks = [{
     topic: 'app/uninstalled',
-    address: ENV['AWS_EVENT_BRIDGE_ARN'],
+    address: "https://#{ENV['APP_HOST']}/webhooks/app_uninstalled",
     format: 'json'
   },
   {
     topic: 'orders/create',
-    address: ENV['AWS_ORDER_CREATE_EVENT_BRIDGE_ARN'],
+    address: "https://#{ENV['APP_HOST']}/webhooks/orders_create",
     format: 'json'
   },
   {
-  topic: 'customers/create',
-  address: ENV['AWS_EVENT_BRIDGE_ARN'],
-  format: 'json'
+    topic: 'customers/create',
+    address: "https://#{ENV['APP_HOST']}/webhooks/customers_create",
+    format: 'json'
   }
 ]
   config.api_key = ENV['SHOPIFY_API_KEY']
@@ -67,7 +67,7 @@ ShopifyApp.configure do |config|
     raise('Missing SHOPIFY_API_SECRET. See https://github.com/Shopify/shopify_app#api-keys') unless config.secret
   end
 end
-ShopifyAPI::Base.api_version = '2024-07'
+ShopifyAPI::Base.api_version = '2026-01'
 
 # ShopifyApp::Utils.fetch_known_api_versions                        # Uncomment to fetch known api versions from shopify servers on boot
 # ShopifyAPI::ApiVersion.version_lookup_mode = :raise_on_unknown    # Uncomment to raise an error if attempting to use an api version that was not previously known
